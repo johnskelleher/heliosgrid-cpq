@@ -4,6 +4,8 @@ Commercial solar quoting starts with a messy email and a roof plan. The sales te
 
 HeliosGrid turns those inputs into a reviewable bill of materials, a 3D layout and a PDF proposal. A model can suggest quantities. The TypeScript pricing engine calculates the price, and the API checks the commercial terms before release.
 
+> **Where this comes from.** HeliosGrid is adapted from a quoting system I built for a client, which uses live LLMs to measure drawings and fixed code to calculate every price. I moved the design to commercial solar. The products, prices and customers here are invented, and the repo contains no client data.
+
 [Watch the 32-second walkthrough](docs/walkthrough.mp4) · [Inspect the approval tests](apps/api/test/showcase.test.ts) · [Read the evaluation method](tools/eval-plans/README.md)
 
 ![Warehouse A with 186 panels, 102.3 kWp of solar and 215 kWh of storage alongside three commercial pricing tiers](docs/images/roof.png)
@@ -17,7 +19,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Open [localhost:5173](http://localhost:5173). The demo uses synthetic customers, a local SQLite database and a simulated CRM. It needs no credentials and the page loads nothing from other sites. Keep it on your machine and use the supplied examples.
+Open [localhost:5173](http://localhost:5173). It runs offline by default, so you can reproduce every result without an API key. The demo uses synthetic customers, a local SQLite database and a simulated CRM, and the page loads nothing from other sites. Keep it on your machine and use the supplied examples.
 
 ### Try to send a below-margin quote
 
@@ -49,7 +51,7 @@ npm run build
 npm run eval:takeoff
 ```
 
-The offline evaluation covers 39 synthetic PDFs. Three use recorded answers and 36 use a narrow PDF text reader. The expected outcome is 27 sizing decisions and 12 referrals for review. These checks measure deterministic behaviour. The Anthropic, OpenAI and SpaceXSI adapters have not been run against live services for this release. Their accuracy, latency and cost remain unmeasured.
+The offline evaluation covers 39 synthetic PDFs. Three use recorded answers and 36 use a narrow PDF text reader. The expected outcome is 27 sizing decisions and 12 referrals for review. These checks measure deterministic behaviour. To compare Anthropic, OpenAI and SpaceXSI models on the same drawings, follow the [live evaluation steps](tools/eval-plans/README.md#optional-paid-comparison).
 
 The [Showcase workflow](.github/workflows/showcase.yml) repeats these checks and runs a Chromium walkthrough against the built application. It also builds and starts the container. The temporary artefact contains the browser recording, proposal, screenshots and per-case results.
 
