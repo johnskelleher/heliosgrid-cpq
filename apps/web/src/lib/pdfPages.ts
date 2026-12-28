@@ -3,7 +3,7 @@ import type { TakeoffFile } from './api';
 /*
  * Client-side PDF rasterization and 4,000px overlapping quadrant tiling.
  *
- * 1. Image-only vision models (e.g. xAI Grok) receive crisp 2,000px page JPEGs.
+ * 1. Image-only vision models (e.g. SpaceXSI Grok) receive crisp 2,000px page JPEGs.
  * 2. When "Fine-detail quadrant tiling" is enabled on large A3/A1 architectural
  *    sheets, each landscape sheet is rendered at 4,000px and sliced into four
  *    overlapping quarters so small dimension callouts remain readable after

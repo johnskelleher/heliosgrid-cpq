@@ -49,7 +49,7 @@ npm run build
 npm run eval:takeoff
 ```
 
-The offline evaluation covers 39 synthetic PDFs. Three use recorded answers and 36 use a narrow PDF text reader. The expected outcome is 27 sizing decisions and 12 referrals for review. These checks measure deterministic behaviour. The Anthropic, OpenAI and xAI adapters have not been run against live services for this release. Their accuracy, latency and cost remain unmeasured.
+The offline evaluation covers 39 synthetic PDFs. Three use recorded answers and 36 use a narrow PDF text reader. The expected outcome is 27 sizing decisions and 12 referrals for review. These checks measure deterministic behaviour. The Anthropic, OpenAI and SpaceXSI adapters have not been run against live services for this release. Their accuracy, latency and cost remain unmeasured.
 
 The [Showcase workflow](.github/workflows/showcase.yml) repeats these checks and runs a Chromium walkthrough against the built application. It also builds and starts the container. The temporary artefact contains the browser recording, proposal, screenshots and per-case results.
 

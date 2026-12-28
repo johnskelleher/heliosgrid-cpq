@@ -13,7 +13,7 @@ import type { SitePlanExtraction } from '@helios/engine';
  *
  * Includes a built-in "Demo Vision" provider so evaluators can run side-by-side
  * takeoffs on the synthetic ground-truth PDFs with zero API keys, alongside
- * live Anthropic (SSE streaming), OpenAI (Responses API), and xAI providers.
+ * live Anthropic (SSE streaming), OpenAI (Responses API), and SpaceXSI providers.
  */
 
 export const Provider = z.enum(['demo', 'anthropic', 'openai', 'xai']);
@@ -39,7 +39,7 @@ const DEFAULT_MODELS: TakeoffModel[] = [
   { key: 'claude-opus', label: 'Claude Opus 5.6', apiId: 'claude-opus-5-6', provider: 'anthropic', inPerM: 4, outPerM: 20, pdf: true },
   { key: 'gpt-sol', label: 'OpenAI GPT-6.2 Sol', apiId: 'gpt-6.2-sol', provider: 'openai', inPerM: 2, outPerM: 10, pdf: true },
   { key: 'gpt-luna', label: 'OpenAI GPT-6 Luna', apiId: 'gpt-6-luna', provider: 'openai', inPerM: 0.1, outPerM: 0.5, pdf: true },
-  { key: 'grok', label: 'xAI Grok 4.7', apiId: 'grok-4.7', provider: 'xai', inPerM: 2, outPerM: 6, pdf: false, reasoningEffort: 'low' },
+  { key: 'grok', label: 'SpaceXSI Grok 4.7', apiId: 'grok-4.7', provider: 'xai', inPerM: 2, outPerM: 6, pdf: false, reasoningEffort: 'low' },
 ];
 
 export function takeoffModels(env: NodeJS.ProcessEnv): TakeoffModel[] {
@@ -96,7 +96,7 @@ export interface TakeoffRun {
   seconds: number;
 }
 
-// Strict JSON Schema shared verbatim across Anthropic, OpenAI, and xAI.
+// Strict JSON Schema shared verbatim across Anthropic, OpenAI, and SpaceXSI.
 const str = { type: 'string' } as const;
 const num = { type: 'number' } as const;
 const obj = (properties: Record<string, unknown>) => ({
