@@ -1,0 +1,32 @@
+{
+  "name": "@helios/api",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env --import tsx src/server.ts",
+    "build": "tsup",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@helios/engine": "*",
+    "@hono/node-server": "^2.2.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "exceljs": "^4.4.0",
+    "hono": "^4.7.7",
+    "nanoid": "^5.1.5",
+    "pdf-lib": "^1.17.1",
+    "undici": "^7.8.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.2",
+    "vitest": "^5.1.2"
+  }
+}

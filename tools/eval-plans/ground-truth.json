@@ -1,0 +1,35 @@
+[
+  {
+    "file": "warehouse-a.pdf",
+    "title": "Logistics Warehouse A — Clean Vector Plan",
+    "description": "42m × 24m flat TPO warehouse, 1.5m fire setback, 4 HVAC RTUs (3×2m), 6 skylights (2×1.5m).",
+    "expectedUsableM2": 777.0,
+    "expectedGrossM2": 1008.0,
+    "expectedObstructionsM2": 42.0,
+    "expectedZones": 1,
+    "expectedDominantRoof": "flat_ballast",
+    "expectedCableRunM": 32
+  },
+  {
+    "file": "distribution-hub-b.pdf",
+    "title": "Distribution Hub B — Multi-Zone L-Campus",
+    "description": "Two primary zones (54×22m pitched metal + 26×18m flat wing) plus 1 optional loading canopy, smoke vents, chiller, penthouse, and hatch.",
+    "expectedUsableM2": 1240.29,
+    "expectedGrossM2": 1656.0,
+    "expectedObstructionsM2": 38.75,
+    "expectedZones": 2,
+    "expectedDominantRoof": "pitched_metal",
+    "expectedCableRunM": 45
+  },
+  {
+    "file": "distribution-hub-b-scan.pdf",
+    "title": "Distribution Hub B — Skewed Field Scan",
+    "description": "Degraded, rotated (~1.8°), noisy simulated field scan of Distribution Hub B testing vision robustness.",
+    "expectedUsableM2": 1240.29,
+    "expectedGrossM2": 1656.0,
+    "expectedObstructionsM2": 38.75,
+    "expectedZones": 2,
+    "expectedDominantRoof": "pitched_metal",
+    "expectedCableRunM": 45
+  }
+]

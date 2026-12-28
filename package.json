@@ -1,0 +1,37 @@
+{
+  "name": "heliosgrid-cpq",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Commercial Solar & Battery Storage CPQ with deterministic pricing engine, multi-provider AI site-plan takeoff, MCP agent server, and 2D/3D roof configurator",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,yellow \"npm run dev -w @helios/api\" \"npm run dev -w @helios/web\"",
+    "build": "npm run build -w @helios/web && npm run build -w @helios/api",
+    "start": "npm run start -w @helios/api",
+    "test": "npm run test -w @helios/engine && npm run test -w @helios/api",
+    "typecheck": "npm run typecheck -w @helios/engine && npm run typecheck -w @helios/api && tsc --noEmit -p apps/web/tsconfig.json && tsc -p tools/eval-plans",
+    "generate:plans": "node --import tsx tools/eval-plans/generate-plans.ts",
+    "eval:takeoff": "node --import tsx tools/eval-plans/run-eval.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.2"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1",
+      "unzipper": "0.12.5"
+    },
+    "tsup": {
+      "esbuild": "0.28.2"
+    }
+  }
+}

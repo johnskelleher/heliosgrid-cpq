@@ -1,0 +1,59 @@
+name: Showcase
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run generate:plans && git diff --exit-code -- apps/web/public/sample-plans
+      - run: npm run --silent eval:takeoff -- --json > evaluation.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Rehearse the quote and record the browser
+        run: |
+          DATA_DIR="$(mktemp -d)" API_PORT=8877 DEMO_MODE=true NODE_ENV=production node apps/api/dist/server.js &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8877/api/auth/session >/dev/null
+          RECORD=1 python tools/walkthrough.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: synthetic-walkthrough
+          retention-days: 14
+          path: |
+            evaluation.json
+            recordings/walkthrough.webm
+            recordings/proposal.pdf
+            recordings/*.png
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: docker build -t heliosgrid .
+      - name: Start the documented loopback demo
+        run: |
+          docker run -d --name demo -e DEMO_MODE=true -e CONTAINER_DEMO=true -p 127.0.0.1:8787:8787 heliosgrid
+          curl --retry 12 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8787/api/health || { docker logs demo; exit 1; }
